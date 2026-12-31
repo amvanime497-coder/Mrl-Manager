@@ -1,0 +1,11 @@
+@import "tailwindcss";
+:root{--bg:#0d1430;--card:#17224a;--line:#2c3b73;--gold:#ffc43d;--teal:#35e0c2;--red:#ff5d73}
+body{background:radial-gradient(120% 45% at 50% 0,#2b2f78,var(--bg)) fixed;color:#eef1ff;font-family:"Barlow Semi Condensed",system-ui,sans-serif;font-size:17px;padding-top:env(safe-area-inset-top)}
+h1,h2,.num{font-family:Teko,"Barlow Semi Condensed",sans-serif;line-height:1}h1{font-size:2.4rem}h2{font-size:1.6rem;margin:14px 0 8px}
+button{min-height:44px;cursor:pointer}button:disabled{opacity:.3}
+.btn{width:100%;background:linear-gradient(#ffd971,#f2a81d);color:#1d1500;font-weight:700;font-size:1.1rem;border-radius:8px;padding:0 16px;box-shadow:0 4px 0 #9a6608}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #9a6608}
+.panel{background:var(--card);border-top:3px solid var(--line);border-radius:10px;padding:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;background:var(--card);border-bottom:1px solid var(--line);padding:9px 10px}
+.sel{background:#29397a;color:var(--gold)}
+nav button{font-weight:600}nav .sel{box-shadow:inset 0 3px var(--gold)}
+.crest{display:grid;place-items:center;flex:none;font:600 1.3em Teko,sans-serif;color:#fff;clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%)}

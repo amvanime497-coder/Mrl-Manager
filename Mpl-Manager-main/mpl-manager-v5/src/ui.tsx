@@ -1,0 +1,18 @@
+export const ROLE_COLOR=['#e8813a','#9b5cf0','#2f9df0','#e6b422','#22b58f'];
+const hue=(s:string)=>[...s].reduce((n,c)=>n*31+c.charCodeAt(0)>>>0,7)%360;
+export const Crest=({name,size=36}:{name:string;size?:number})=><span className="crest relative overflow-hidden" aria-hidden style={{width:size,height:size,fontSize:size*.55,clipPath:'polygon(50% 0,100% 16%,90% 76%,50% 100%,10% 76%,0 16%)',background:`linear-gradient(135deg,hsl(${hue(name)} 75% 52%),hsl(${(hue(name)+50)%360} 70% 28%))`}}>{name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase()}<Custom dir="logos" name={name}/></span>;
+export const Bar=({v,label}:{v:number;label:string})=><div className="flex items-center gap-2 my-1"><span className="w-28">{label}</span><div className="flex-1 h-2 bg-slate-900 rounded"><div className="h-2 rounded" style={{width:v+'%',background:v>=80?'var(--teal)':v>=65?'var(--gold)':'var(--red)'}}/></div><b className="num text-xl w-7 text-right">{v}</b></div>;
+export const Tile=({role,off,l,r,on}:{role:number;off?:boolean;l:string;r:React.ReactNode;on:()=>void})=><button disabled={off} onClick={on} className="panel my-1 !p-2 flex flex-col items-center text-center leading-tight" style={{borderTopColor:ROLE_COLOR[role]}}><Avatar name={l} team={'lane'+role} size={56}/><b className="text-sm">{l}</b><small>{r}</small></button>;
+// Taruh gambar milik Anda (berizin) di public/logos/ atau public/faces/ untuk mengganti gambar buatan.
+export const Custom=({dir,name}:{dir:string;name:string})=><img alt="" className="absolute inset-0 w-full h-full object-cover" src={`/${dir}/${name.toLowerCase().replace(/[^a-z0-9]+/g,'-')}.svg`} onError={e=>{e.currentTarget.style.display='none'}}/>;
+export const Avatar=({name,team,size=44}:{name:string;team:string;size?:number})=>{const h=hue(name),t=hue(team),skin=['#f3cfae','#e0ab7e','#c08a5c','#99643f'][h%4],hair=['#15111a','#2e1d14','#5b3a20','#d3a94f','#8f2f3c'][(h>>3)%5];
+ return <span className="relative flex-none rounded-xl overflow-hidden" style={{width:size,height:size}}><svg viewBox="0 0 80 80" width={size} height={size} aria-hidden>
+ <rect width="80" height="80" fill={`hsl(${t} 55% 22%)`}/><circle cx="40" cy="34" r="34" fill={`hsl(${t} 75% 45%)`} opacity=".45"/>
+ <path d="M8 80q3-22 24-24h16q21 2 24 24z" fill={`hsl(${t} 75% 48%)`}/><path d="M30 57l10 12 10-12-4-2H34z" fill="#fff"/><path d="M34 46h12v12q-6 6-12 0z" fill={skin}/><path d="M34 50q6 6 12 0v-4H34z" opacity=".2"/>
+ <ellipse cx="23" cy="36" rx="4" ry="5" fill={skin}/><ellipse cx="57" cy="36" rx="4" ry="5" fill={skin}/><path d="M23 30q0-18 17-18t17 18q0 14-7 20-5 5-10 5t-10-5q-7-6-7-20z" fill={skin}/>
+ <path d={['M21 34q-5-26 20-27 23 0 18 27l-4-12q-14 3-27-4-6 5-7 16z','M22 31Q18 8 38 9l6-5 2 6q18 3 12 24l-4-14q-16-5-28 2z','M20 46q-8-40 20-39 28-1 20 39l-5-3 1-20q-14 0-22-9-4 8-10 9l1 20z','M23 30q-2-21 17-21t17 21q-4-12-17-12t-17 12z','M21 33q-9-12 3-17 1-11 16-8 15-4 17 8 11 6 2 17-5-14-19-11-15-3-19 11z'][h%5]} fill={hair}/>
+ <path d="M28 31q5-3 9 0M43 31q4-3 9 0" stroke={hair} strokeWidth="2.2" fill="none" strokeLinecap="round"/>
+ {[33,47].map(x=><g key={x}><ellipse cx={x} cy="36" rx="3.6" ry="2.6" fill="#fff"/><circle cx={x} cy="36" r="2" fill="#2a1b14"/><circle cx={x+.7} cy="35.3" r=".6" fill="#fff"/></g>)}
+ <path d="M40 37l-2 7h4" stroke="#000" strokeOpacity=".25" fill="none"/><path d="M34 48q6 4 12 0" stroke="#7a2e28" strokeWidth="2" fill="none" strokeLinecap="round"/>
+ <path d="M20 35Q18 5 40 5t20 30" stroke="#20222e" strokeWidth="3" fill="none"/><rect x="17" y="31" width="6" height="11" rx="3" fill="#20222e"/><rect x="57" y="31" width="6" height="11" rx="3" fill="#20222e"/><path d="M20 42q2 9 14 9" stroke="#20222e" strokeWidth="1.5" fill="none"/>
+ </svg><Custom dir="faces" name={name}/></span>};
